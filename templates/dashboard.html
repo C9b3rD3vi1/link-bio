@@ -51,12 +51,14 @@
                     <div style="color: var(--gray); font-size: 14px;">Total Links</div>
                 </div>
                 <div class="dashboard-card" style="text-align: center;">
-                    <div style="font-size: 36px; font-weight: 700; color: var(--success);">0</div>
-                    <div style="color: var(--gray); font-size: 14px;">This Week</div>
+                    <div style="font-size: 36px; font-weight: 700; color: var(--success);">{{.user.Plan}}</div>
+                    <div style="color: var(--gray); font-size: 14px;">Current Plan</div>
                 </div>
                 <div class="dashboard-card" style="text-align: center;">
-                    <div style="font-size: 36px; font-weight: 700; color: var(--gray-light);">{{.user.Plan}}</div>
-                    <div style="color: var(--gray); font-size: 14px;">Current Plan</div>
+                    <a href="/upgrade" style="text-decoration: none;">
+                        <div style="font-size: 24px; font-weight: 700; color: var(--primary);">⬆️ Upgrade</div>
+                        <div style="color: var(--gray); font-size: 14px;">Unlock More</div>
+                    </a>
                 </div>
             </div>
 

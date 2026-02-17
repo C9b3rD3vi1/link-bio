@@ -227,10 +227,20 @@ func Dashboard(c *gin.Context) {
 		totalClicks += link.Clicks
 	}
 
+	// Calculate this week's clicks (from link created dates)
+	weeklyClicks := 0
+	for _, link := range links {
+		// Links created in last 7 days contribute their clicks
+		if time.Since(link.CreatedAt) < 7*24*time.Hour {
+			weeklyClicks += link.Clicks
+		}
+	}
+
 	c.HTML(http.StatusOK, "dashboard.html", gin.H{
 		"user":         user,
 		"links":        links,
 		"totalClicks": totalClicks,
+		"weeklyClicks": weeklyClicks,
 	})
 }
 

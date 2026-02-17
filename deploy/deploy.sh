@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # LinkBio Deployment Script
-# Usage: ./deploy.sh [production]
+# Usage: ./deploy.sh
 
 set -e
 

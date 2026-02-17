@@ -792,3 +792,15 @@ func UpdateUserPlanV2(db *sql.DB, userID int64, plan string) error {
 	_, err := db.Exec("UPDATE users SET plan = ? WHERE id = ?", plan, userID)
 	return err
 }
+
+// Get weekly clicks for a user
+func GetWeeklyClicks(db *sql.DB, userID int64) (int, error) {
+	var count int
+	err := db.QueryRow(`
+		SELECT COALESCE(SUM(l.clicks), 0)
+		FROM links l
+		WHERE l.user_id = ?
+		AND l.created_at >= datetime('now', '-7 days')
+	`, userID).Scan(&count)
+	return count, err
+}
