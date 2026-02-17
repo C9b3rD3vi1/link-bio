@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LinkBio.ke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">LinkBio.ke</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/testimonials">Testimonials</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/register">Get Started</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="auth-container">
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Login to manage your page</p>
+            
+            {{if .error}}
+            <div class="alert alert-error">{{.error}}</div>
+            {{end}}
+
+            <form method="POST" action="/login{{if .redirect}}?redirect={{.redirect}}{{end}}">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            
+            <p class="text-center mt-3" style="color: var(--gray); font-size: 14px;">
+                Don't have an account? <a href="/register" style="color: var(--primary);">Sign up</a>
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 LinkBio.ke — Made with ❤️ in Kenya</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - LinkBio.ke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">LinkBio.ke</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/testimonials">Testimonials</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/dashboard/profile">Edit Profile</a>
+            <a href="/dashboard/links">Manage Links</a>
+            <a href="/" class="btn btn-secondary btn-sm">View My Page</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="profile-edit">
+            <h1>Edit Your Profile</h1>
+            
+            {{if .error}}
+            <div class="alert alert-error">{{.error}}</div>
+            {{end}}
+
+            {{if .success}}
+            <div class="alert alert-success">{{.success}}</div>
+            {{end}}
+
+            <div class="profile-edit-form">
+                <!-- Avatar Upload -->
+                <div class="profile-avatar-upload">
+                    <div class="profile-avatar-preview" id="avatarPreview">
+                        {{if .user.AvatarURL}}
+                        <img src="{{.user.AvatarURL}}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                        {{else if .user.DisplayName}}
+                        {{slice .user.DisplayName 0 1}}
+                        {{else}}
+                        ?
+                        {{end}}
+                    </div>
+                    <form id="avatarForm" enctype="multipart/form-data" style="margin-top: 12px;">
+                        <input type="file" id="avatarInput" name="avatar" accept="image/*" style="display: none;">
+                        <label for="avatarInput" class="btn btn-secondary btn-sm" style="cursor: pointer;">Upload Photo</label>
+                    </form>
+                    <p id="avatarStatus" style="color: var(--gray); font-size: 12px; margin-top: 8px;"></p>
+                </div>
+
+                <form method="POST" action="/dashboard/profile">
+                    <div class="form-group">
+                        <label>Display Name</label>
+                        <input type="text" name="display_name" value="{{.user.DisplayName}}" placeholder="Your Name">
+                        <p class="hint">This appears at the top of your page</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea name="bio" placeholder="Tell the world about yourself..." rows="3">{{.user.Bio}}</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Background Color</label>
+                        <div class="color-picker-group">
+                            <div class="color-option {{if eq .user.Background "#ffffff"}}selected{{end}}" style="background: #ffffff;" onclick="setBackground('#ffffff')"></div>
+                            <div class="color-option {{if eq .user.Background "#f0f9ff"}}selected{{end}}" style="background: #f0f9ff;" onclick="setBackground('#f0f9ff')"></div>
+                            <div class="color-option {{if eq .user.Background "#fef3c7"}}selected{{end}}" style="background: #fef3c7;" onclick="setBackground('#fef3c7')"></div>
+                            <div class="color-option {{if eq .user.Background "#dcfce7"}}selected{{end}}" style="background: #dcfce7;" onclick="setBackground('#dcfce7')"></div>
+                            <div class="color-option {{if eq .user.Background "#fce7f3"}}selected{{end}}" style="background: #fce7f3;" onclick="setBackground('#fce7f3')"></div>
+                            <div class="color-option {{if eq .user.Background "#e0e7ff"}}selected{{end}}" style="background: #e0e7ff;" onclick="setBackground('#e0e7ff')"></div>
+                            <div class="color-option {{if eq .user.Background "#fee2e2"}}selected{{end}}" style="background: #fee2e2;" onclick="setBackground('#fee2e2')"></div>
+                            <div class="color-option {{if eq .user.Background "#1e293b"}}selected{{end}}" style="background: #1e293b;" onclick="setBackground('#1e293b')"></div>
+                        </div>
+                        <input type="hidden" name="background" id="backgroundInput" value="{{.user.Background}}">
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Account Section -->
+            <div class="profile-edit-form mt-4">
+                <h3 style="color: var(--error); margin-bottom: 16px;">Danger Zone</h3>
+                <p style="color: var(--gray); font-size: 14px; margin-bottom: 16px;">Once you delete your account, there is no going back. Please be certain.</p>
+                <button class="btn btn-danger" onclick="confirmDelete()">Delete Account</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 LinkBio.ke — Made with ❤️ in Kenya</p>
+    </footer>
+
+    <script>
+        function setBackground(color) {
+            document.getElementById('backgroundInput').value = color;
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+            event.target.classList.add('selected');
+        }
+
+        // Avatar upload
+        document.getElementById('avatarInput').addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('avatar', file);
+
+            document.getElementById('avatarStatus').textContent = 'Uploading...';
+
+            try {
+                const response = await fetch('/dashboard/avatar', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('avatarPreview').innerHTML = '<img src="' + data.avatar_url + '" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">';
+                    document.getElementById('avatarStatus').textContent = 'Photo updated!';
+                    document.getElementById('avatarStatus').style.color = 'var(--success)';
+                } else {
+                    document.getElementById('avatarStatus').textContent = data.error || 'Upload failed';
+                }
+            } catch (err) {
+                document.getElementById('avatarStatus').textContent = 'Upload failed';
+            }
+        });
+
+        function confirmDelete() {
+            if (confirm('Are you sure you want to delete your account? This cannot be undone.')) {
+                if (prompt('Type DELETE to confirm') === 'DELETE') {
+                    fetch('/dashboard/delete-account', {
+                        method: 'POST',
+                        body: new URLSearchParams({ password: '' })
+                    }).then(() => {
+                        window.location.href = '/';
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

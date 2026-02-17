@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade - LinkBio.ke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .pricing-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 32px; text-align: center; }
+        .pricing-card.popular { border-color: var(--primary); background: rgba(99, 102, 241, 0.1); }
+        .pricing-card h3 { font-size: 24px; margin-bottom: 12px; }
+        .pricing-card .price { font-size: 48px; font-weight: 800; margin-bottom: 20px; }
+        .pricing-card .price span { font-size: 16px; font-weight: 400; color: var(--gray); }
+        .pricing-card ul { list-style: none; text-align: left; margin-bottom: 24px; padding: 0; }
+        .pricing-card li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .pricing-card li:last-child { border-bottom: none; }
+        .pricing-card li::before { content: "✓"; margin-right: 10px; color: var(--success); }
+        .badge { background: var(--primary); color: white; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .alert { padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+        .alert-success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .alert-error { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .alert-info { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .pesapal-iframe { width: 100%; height: 600px; border: none; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">LinkBio.ke</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/testimonials">Testimonials</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout" class="btn btn-secondary btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div style="max-width: 900px; margin: 40px auto;">
+            <h1 class="text-center" style="margin-bottom: 16px;">Upgrade Your Plan</h1>
+            <p class="text-center" style="color: var(--gray); margin-bottom: 40px;">
+                Unlock more features and take your link-in-bio to the next level
+            </p>
+
+            <div class="pricing-grid">
+                <!-- Free Plan -->
+                <div class="pricing-card {{if eq .currentPlan "free"}}popular{{end}}">
+                    <h3>Free</h3>
+                    <div class="price">KSh 0<span>/mo</span></div>
+                    <ul>
+                        <li>3 Links</li>
+                        <li>Basic Themes</li>
+                        <li>Click Tracking</li>
+                        <li>linkbio.ke/yourname</li>
+                    </ul>
+                    {{if eq .currentPlan "free"}}
+                    <button class="btn btn-secondary" style="width: 100%;" disabled>Current Plan</button>
+                    {{else}}
+                    <button class="btn btn-outline" style="width: 100%;" onclick="downgrade('free')">Downgrade</button>
+                    {{end}}
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card {{if eq .currentPlan "pro"}}popular{{end}}">
+                    {{if eq .currentPlan "pro"}}
+                    <div class="badge" style="margin-bottom: 12px;">Current Plan</div>
+                    {{end}}
+                    <h3>Pro</h3>
+                    <div class="price">KSh {{index .prices "pro"}}<span>/mo</span></div>
+                    <ul>
+                        <li>Unlimited Links</li>
+                        <li>Custom Themes</li>
+                        <li>Advanced Analytics</li>
+                        <li>Custom Domain</li>
+                        <li>M-Pesa Integration</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    {{if eq .currentPlan "pro"}}
+                    <button class="btn btn-secondary" style="width: 100%;" disabled>Current Plan</button>
+                    {{else}}
+                    <button class="btn btn-primary" style="width: 100%;" onclick="upgrade('pro')">Upgrade Now</button>
+                    {{end}}
+                </div>
+
+                <!-- Business Plan -->
+                <div class="pricing-card {{if eq .currentPlan "business"}}popular{{end}}">
+                    <h3>Business</h3>
+                    <div class="price">KSh {{index .prices "business"}}<span>/mo</span></div>
+                    <ul>
+                        <li>Everything in Pro</li>
+                        <li>5 Team Members</li>
+                        <li>5 Profile Pages</li>
+                        <li>API Access</li>
+                        <li>Dedicated Support</li>
+                        <li>White Label Options</li>
+                    </ul>
+                    {{if eq .currentPlan "business"}}
+                    <button class="btn btn-secondary" style="width: 100%;" disabled>Current Plan</button>
+                    {{else}}
+                    <button class="btn btn-primary" style="width: 100%;" onclick="upgrade('business')">Upgrade Now</button>
+                    {{end}}
+                </div>
+            </div>
+
+            <!-- Payment Section -->
+            <div id="paymentSection" style="display: none; margin-top: 40px;">
+                <div class="dashboard-card">
+                    <h3>💳 Complete Payment</h3>
+                    <p style="color: var(--gray); margin-bottom: 24px;">
+                        Click the button below to pay via PesaPal. You can pay with M-Pesa, Bank, or Card.
+                    </p>
+                    
+                    <div id="paymentStatus" style="margin-bottom: 16px;"></div>
+                    
+                    <div id="paymentContent">
+                        <button type="button" class="btn btn-primary" style="width: 100%; padding: 16px;" onclick="initiatePayment()">
+                            Pay with PesaPal
+                        </button>
+                    </div>
+                    
+                    <button type="button" class="btn btn-secondary" style="margin-top: 12px;" onclick="cancelPayment()">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Payment History -->
+            <div style="margin-top: 40px;">
+                <h3 style="margin-bottom: 20px;">📜 Payment History</h3>
+                <div id="paymentHistory">
+                    <p style="color: var(--gray);">Loading...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 LinkBio.ke — Made with ❤️ in Kenya</p>
+    </footer>
+
+    <script>
+        let selectedPlan = '';
+        
+        function upgrade(plan) {
+            selectedPlan = plan;
+            let price = plan === 'pro' ? 500 : 1500;
+            document.getElementById('paymentSection').style.display = 'block';
+            document.getElementById('paymentSection').scrollIntoView({behavior: 'smooth'});
+            document.getElementById('paymentStatus').innerHTML = '';
+            document.getElementById('paymentContent').innerHTML = '<button type="button" class="btn btn-primary" style="width: 100%; padding: 16px;" onclick="initiatePayment()">Pay with PesaPal</button>';
+        }
+
+        function downgrade(plan) {
+            if (confirm('Are you sure you want to downgrade to ' + plan + '? You will lose access to premium features.')) {
+                alert('Downgrade processed. You will be moved to ' + plan + ' at the end of your billing period.');
+            }
+        }
+
+        function cancelPayment() {
+            document.getElementById('paymentSection').style.display = 'none';
+            selectedPlan = '';
+        }
+
+        async function initiatePayment() {
+            const statusDiv = document.getElementById('paymentStatus');
+            const contentDiv = document.getElementById('paymentContent');
+            
+            statusDiv.innerHTML = '<div class="alert alert-info">Connecting to PesaPal...</div>';
+            
+            try {
+                const response = await fetch('/dashboard/pay', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: 'plan=' + selectedPlan
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.redirectURL) {
+                    // Redirect to PesaPal
+                    statusDiv.innerHTML = '<div class="alert alert-success">Redirecting to PesaPal...</div>';
+                    window.location.href = data.redirectURL;
+                } else if (data.success && data.orderID) {
+                    // Demo mode - show message
+                    statusDiv.innerHTML = '<div class="alert alert-success">Payment initiated! Order ID: ' + data.orderID + '</div>';
+                    contentDiv.innerHTML = '<p style="text-align: center; color: var(--gray);">In production, you would be redirected to PesaPal to complete payment.</p>';
+                    
+                    // Simulate successful payment after 3 seconds for demo
+                    setTimeout(() => {
+                        statusDiv.innerHTML = '<div class="alert alert-success">✅ Payment successful! Your plan has been upgraded.</div>';
+                        setTimeout(() => window.location.reload(), 2000);
+                    }, 3000);
+                } else {
+                    statusDiv.innerHTML = '<div class="alert alert-error">' + (data.error || 'Payment failed') + '</div>';
+                }
+            } catch (err) {
+                statusDiv.innerHTML = '<div class="alert alert-error">Error initiating payment</div>';
+            }
+        }
+
+        // Load payment history
+        async function loadPaymentHistory() {
+            const container = document.getElementById('paymentHistory');
+            try {
+                const response = await fetch('/dashboard/payments');
+                const text = await response.text();
+                if (text.includes('payment-row') || text.includes('No payments')) {
+                    container.innerHTML = text;
+                } else {
+                    container.innerHTML = '<p style="color: var(--gray);">No payment history</p>';
+                }
+            } catch (err) {
+                container.innerHTML = '<p style="color: var(--gray);">Could not load payment history</p>';
+            }
+        }
+        
+        loadPaymentHistory();
+    </script>
+</body>
+</html>

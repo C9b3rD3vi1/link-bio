@@ -1,0 +1,22 @@
+[Unit]
+Description=LinkBio.ke - Link-in-Bio SaaS
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/linkbio
+ExecStart=/var/www/linkbio/link-bio
+Restart=always
+RestartSec=5
+
+# Environment variables
+Environment="PORT=8080"
+Environment="PesaPalConsumerKey=your_pesapal_consumer_key"
+Environment="PesaPalConsumerSecret=your_pesapal_consumer_secret"
+Environment="PesaPalEnvironment=live"
+Environment="PesaPalCallbackURL=https://linkbio.simuxtech.com/pesapal/callback"
+
+[Install]
+WantedBy=multi-user.target

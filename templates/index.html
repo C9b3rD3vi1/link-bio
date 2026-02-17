@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkBio.ke - The Link-in-Bio That Actually Converts</title>
+    <meta name="description" content="Create a beautiful link-in-bio page in seconds. Share all your links in one place. Perfect for Kenyan creators and businesses.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* Override for landing page */
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --dark: #0f172a;
+            --darker: #020617;
+            --gray: #64748b;
+            --gray-light: #94a3b8;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 50px;
+            font-size: 14px;
+            color: #a5b4fc;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 3vw, 22px);
+            color: var(--gray-light);
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+
+        /* Social Proof Bar */
+        .social-proof {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 24px 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .proof-item {
+            text-align: center;
+        }
+
+        .proof-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .proof-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Problem/Solution Section */
+        .section-dark {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, var(--dark) 0%, var(--darker) 100%);
+        }
+
+        .problem-solution {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .problem-solution {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .problem-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .solution-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .box-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-box .box-title { color: #fca5a5; }
+        .solution-box .box-title { color: #6ee7b7; }
+
+        /* Features Grid */
+        .features-section {
+            padding: 100px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 18px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+
+        .pricing-cards {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 40px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 340px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.02);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+            border-color: rgba(99, 102, 241, 0.5);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.08);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .price-amount {
+            font-size: 56px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .price-amount span {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--gray);
+        }
+
+        /* Testimonials Carousel */
+        .testimonials-section {
+            padding: 100px 20px;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 20px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 20px;
+            line-height: 1.7;
+            color: var(--gray-light);
+            margin-bottom: 28px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .author-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .author-info strong {
+            display: block;
+            font-size: 18px;
+        }
+
+        .author-info span {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-nav:hover {
+            background: var(--primary);
+        }
+
+        .carousel-prev { left: -60px; }
+        .carousel-next { right: -60px; }
+
+        @media (max-width: 900px) {
+            .carousel-nav { display: none; }
+        }
+
+        .loading-testimonials {
+            text-align: center;
+            padding: 60px;
+            color: var(--gray);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--gray-light);
+            margin-bottom: 24px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .author-info strong {
+            display: block;
+        }
+
+        .author-info span {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+        }
+
+        .cta-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-subtitle {
+            font-size: 20px;
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Phone mockup improvements */
+        .phone-mockup-container {
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ LinkBio.ke</a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="/testimonials">Testimonials</a>
+            <a href="#pricing">Pricing</a>
+            <a href="/login">Login</a>
+            <a href="/register" class="btn btn-primary">Get Started Free</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-badge">
+            <span>🚀</span> Over 10,000 Kenyan creators trust us
+        </div>
+        
+        <h1 class="hero-title">
+            One Link to <br><span>Everything You Are</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+            Stop pasting the same link over and over. Create a beautiful bio page that connects all your social media, content, and ways to pay — in under 2 minutes.
+        </p>
+        
+        <div class="hero-cta">
+            <a href="/register" class="btn btn-primary btn-lg btn-glow">Create Free Page →</a>
+            <a href="#how-it-works" class="btn btn-outline btn-lg">See How It Works</a>
+        </div>
+
+        <!-- Social Proof -->
+        <div class="social-proof">
+            <div class="proof-item">
+                <div class="proof-number">10K+</div>
+                <div class="proof-label">Active Users</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-number">500K+</div>
+                <div class="proof-label">Links Created</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-number">2M+</div>
+                <div class="proof-label">Monthly Clicks</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-number">🇰🇪</div>
+                <div class="proof-label">Made in Kenya</div>
+            </div>
+        </div>
+
+        <!-- Phone Demo -->
+        <div class="phone-mockup-container" style="margin-top: 60px;">
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="phone-avatar">J</div>
+                    <div class="phone-name">Jane Creative</div>
+                    <div class="phone-username">@janecreative</div>
+                    <div class="phone-bio">Kenyan Content Creator 🇰🇪</div>
+                    <a href="#" class="phone-link">📸 Instagram</a>
+                    <a href="#" class="phone-link">🐦 Twitter</a>
+                    <a href="#" class="phone-link">📺 YouTube</a>
+                    <a href="#" class="phone-link">💰 Support Me (M-Pesa)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem/Solution -->
+    <section class="section-dark" id="how-it-works">
+        <div class="problem-solution">
+            <div class="problem-box">
+                <div class="box-title">
+                    <span>😩</span> The Old Way
+                </div>
+                <ul style="list-style: none; padding: 0; color: #fca5a5;">
+                    <li style="padding: 8px 0;">❌ Can only put one link in Instagram bio</li>
+                    <li style="padding: 8px 0;">❌ Keep changing the link every week</li>
+                    <li style="padding: 8px 0;">❌ Visitors miss most of your content</li>
+                    <li style="padding: 8px 0;">❌ No way to track clicks</li>
+                    <li style="padding: 8px 0;">❌ Can't accept payments from fans</li>
+                </ul>
+            </div>
+            <div class="solution-box">
+                <div class="box-title">
+                    <span>😎</span> With LinkBio.ke
+                </div>
+                <ul style="list-style: none; padding: 0; color: #6ee7b7;">
+                    <li style="padding: 8px 0;">✅ Unlimited links in one page</li>
+                    <li style="padding: 8px 0;">✅ All your links always visible</li>
+                    <li style="padding: 8px 0;">✅ Every piece of content discoverable</li>
+                    <li style="padding: 8px 0;">✅ See who's clicking what</li>
+                    <li style="padding: 8px 0;">✅ Accept M-Pesa payments instantly</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+        <div class="section-title">
+            <h2>Everything You Need to Grow</h2>
+            <p>Powerful features designed specifically for Kenyan creators and businesses</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>M-Pesa Payments</h3>
+                <p>Accept payments directly from fans. No payment processing headaches.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Click Analytics</h3>
+                <p>Know exactly what's working. Optimize your content strategy.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Beautiful Themes</h3>
+                <p>Choose from stunning themes or create your own custom look.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Built for Kenya's internet. Pages load instantly, every time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile First</h3>
+                <p>Designed for mobile users. Looks amazing on every phone.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h3>Custom Domain</h3>
+                <p>Use your own domain. Super professional for business.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Password Protect</h3>
+                <p>Protect specific links with passwords for exclusive content.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Global Reach</h3>
+                <p>CDN-powered. Fast for anyone, anywhere in the world.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="section-title">
+            <h2>Loved by Kenyan Creators</h2>
+            <p>See what our users are saying</p>
+            {{if .isLoggedIn}}
+            <a href="/dashboard/testimonials/submit" class="btn btn-primary" style="margin-top: 16px;">Submit Your Testimonial</a>
+            {{end}}
+        </div>
+        
+        <div class="carousel-container">
+            <button class="carousel-nav carousel-prev" onclick="moveCarousel(-1)">❮</button>
+            
+            <div class="carousel" id="testimonialCarousel">
+                {{if .Testimonials}}
+                {{range $index, $t := .Testimonials}}
+                <div class="carousel-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"{{$t.Content}}"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">{{index $t.Name 0}}</div>
+                            <div class="author-info">
+                                <strong>{{$t.Name}}</strong>
+                                <span>{{$t.Role}}{{if and $t.Role $t.Location}}, {{end}}{{$t.Location}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{end}}
+                {{else}}
+                <!-- Fallback for no testimonials -->
+                <div class="carousel-slide">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"My Instagram followers increased 3x since using LinkBio.ke. The M-Pesa integration is a game-changer for accepting support from fans!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">A</div>
+                            <div class="author-info">
+                                <strong>Amara W.</strong>
+                                <span>Content Creator, Nairobi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+            
+            <button class="carousel-nav carousel-next" onclick="moveCarousel(1)">❯</button>
+            
+            <div class="carousel-dots" id="carouselDots">
+                {{if .Testimonials}}{{range $i, $ := .Testimonials}}<div class="carousel-dot{{if eq $i 0}} active{{end}}" onclick="goToSlide({{$i}})"></div>{{end}}{{end}}
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-title">
+            <h2>Simple, Transparent Pricing</h2>
+            <p>Start free, upgrade when you're ready. No hidden fees.</p>
+        </div>
+        
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <div class="price-amount">KSh 0<span>/mo</span></div>
+                <ul style="list-style: none; padding: 0; text-align: left; margin: 20px 0;">
+                    <li style="padding: 10px 0;">✅ 3 Links</li>
+                    <li style="padding: 10px 0;">✅ Basic Themes</li>
+                    <li style="padding: 10px 0;">✅ Click Tracking</li>
+                    <li style="padding: 10px 0;">✅ linkbio.ke/yourname</li>
+                    <li style="padding: 10px 0; opacity: 0.5;">❌ M-Pesa Payments</li>
+                    <li style="padding: 10px 0; opacity: 0.5;">❌ Custom Domain</li>
+                </ul>
+                <a href="/register" class="btn btn-outline" style="width: 100%;">Get Started</a>
+            </div>
+            
+            <div class="pricing-card featured" style="position: relative;">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Pro</h3>
+                <div class="price-amount">KSh 500<span>/mo</span></div>
+                <ul style="list-style: none; padding: 0; text-align: left; margin: 20px 0;">
+                    <li style="padding: 10px 0;">✅ Unlimited Links</li>
+                    <li style="padding: 10px 0;">✅ Custom Themes</li>
+                    <li style="padding: 10px 0;">✅ Advanced Analytics</li>
+                    <li style="padding: 10px 0;">✅ Custom Domain</li>
+                    <li style="padding: 10px 0;">✅ M-Pesa Integration</li>
+                    <li style="padding: 10px 0;">✅ Priority Support</li>
+                </ul>
+                <a href="/register" class="btn btn-primary" style="width: 100%;">Go Pro →</a>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>Business</h3>
+                <div class="price-amount">KSh 1,500<span>/mo</span></div>
+                <ul style="list-style: none; padding: 0; text-align: left; margin: 20px 0;">
+                    <li style="padding: 10px 0;">✅ Everything in Pro</li>
+                    <li style="padding: 10px 0;">✅ 5 Team Members</li>
+                    <li style="padding: 10px 0;">✅ 5 Profile Pages</li>
+                    <li style="padding: 10px 0;">✅ API Access</li>
+                    <li style="padding: 10px 0;">✅ Dedicated Support</li>
+                    <li style="padding: 10px 0;">✅ White Label</li>
+                </ul>
+                <a href="/register" class="btn btn-outline" style="width: 100%;">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <h2 class="cta-title">Ready to Get Started?</h2>
+        <p class="cta-subtitle">Join thousands of Kenyan creators already using LinkBio.ke</p>
+        <a href="/register" class="btn btn-primary btn-lg btn-glow">Create Your Free Page →</a>
+        <p style="margin-top: 20px; color: var(--gray); font-size: 14px;">No credit card required • Takes 2 minutes</p>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="/login">Login</a>
+            <a href="/register">Sign Up</a>
+        </div>
+        <p style="color: var(--gray); font-size: 14px;">© 2026 LinkBio.ke — Made with ❤️ in Kenya for the World</p>
+    </footer>
+
+    <!-- Testimonials Carousel -->
+    <script>
+        let testimonials = [];
+        let currentSlide = 0;
+
+        // Default testimonials (fallback)
+        const defaultTestimonials = [
+            {
+                name: "Amara W.",
+                role: "Content Creator",
+                location: "Nairobi",
+                content: "My Instagram followers increased 3x since using LinkBio.ke. The M-Pesa integration is a game-changer for accepting support from fans!",
+                rating: 5
+            },
+            {
+                name: "James K.",
+                role: "Shop Owner",
+                location: "Mombasa",
+                content: "My duka now takes orders via WhatsApp thanks to LinkBio.ke. Customers love the easy payment options. Highly recommend!",
+                rating: 5
+            },
+            {
+                name: "Sarah M.",
+                role: "Photographer",
+                location: "Kisumu",
+                content: "Finally, a Kenyan product that actually works. Fast, beautiful, and affordable. Perfect for my photography portfolio.",
+                rating: 5
+            }
+        ];
+
+        // Load testimonials from API
+        function loadTestimonials() {
+            console.log('Loading testimonials...');
+            fetch('/api/testimonials')
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    console.log('API Response:', data);
+                    if (data.testimonials && data.testimonials.length > 0) {
+                        testimonials = data.testimonials;
+                        console.log('Loaded testimonials:', testimonials.length);
+                    } else {
+                        testimonials = defaultTestimonials;
+                        console.log('Using default testimonials');
+                    }
+                    renderTestimonials();
+                    startAutoSlide();
+                })
+                .catch(function(error) {
+                    console.error('Error loading testimonials:', error);
+                    testimonials = defaultTestimonials;
+                    renderTestimonials();
+                    startAutoSlide();
+                });
+        }
+
+        function renderTestimonials() {
+            console.log('Rendering testimonials:', testimonials.length);
+            var carousel = document.getElementById('testimonialCarousel');
+            var dotsContainer = document.getElementById('carouselDots');
+            
+            if (!carousel || !dotsContainer) {
+                console.error('Carousel elements not found');
+                return;
+            }
+            
+            if (testimonials.length === 0) {
+                carousel.innerHTML = '<div class="loading-testimonials">Be the first to leave a testimonial!</div>';
+                return;
+            }
+
+            // Create carousel slides
+            var slidesHTML = '';
+            var dotsHTML = '';
+            
+            for (var i = 0; i < testimonials.length; i++) {
+                var t = testimonials[i];
+                var initial = t.name.charAt(0).toUpperCase();
+                var stars = '';
+                for (var s = 0; s < t.rating; s++) {
+                    stars += '⭐';
+                }
+                var roleLocation = [];
+                if (t.role) roleLocation.push(t.role);
+                if (t.location) roleLocation.push(t.location);
+                var roleLocationStr = roleLocation.join(', ');
+                
+                slidesHTML += '<div class="carousel-slide"><div class="testimonial-card"><div class="testimonial-stars">' + stars + '</div><p class="testimonial-text">"' + t.content + '"</p><div class="testimonial-author"><div class="author-avatar">' + initial + '</div><div class="author-info"><strong>' + t.name + '</strong><span>' + roleLocationStr + '</span></div></div></div></div>';
+                
+                dotsHTML += '<div class="carousel-dot' + (i === 0 ? ' active' : '') + '" onclick="goToSlide(' + i + ')"></div>';
+            }
+            
+            carousel.innerHTML = slidesHTML;
+            dotsContainer.innerHTML = dotsHTML;
+            console.log('Rendered successfully');
+        }
+
+        function moveCarousel(direction) {
+            currentSlide += direction;
+            
+            if (currentSlide < 0) {
+                currentSlide = testimonials.length - 1;
+            } else if (currentSlide >= testimonials.length) {
+                currentSlide = 0;
+            }
+            
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            var carousel = document.getElementById('testimonialCarousel');
+            if (carousel) {
+                carousel.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+            }
+            
+            // Update dots
+            var dots = document.querySelectorAll('.carousel-dot');
+            for (var i = 0; i < dots.length; i++) {
+                dots[i].classList.toggle('active', i === currentSlide);
+            }
+        }
+
+        var autoSlideInterval;
+        
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(function() {
+                moveCarousel(1);
+            }, 5000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, starting testimonials...');
+            loadTestimonials();
+        });
+    </script>
+</body>
+</html>

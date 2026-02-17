@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Links - LinkBio.ke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .links-list {
+            margin-top: 16px;
+        }
+        
+        .link-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+            cursor: grab;
+        }
+        
+        .link-item:active {
+            cursor: grabbing;
+        }
+        
+        .link-item.dragging {
+            opacity: 0.5;
+            background: rgba(99, 102, 241, 0.1);
+        }
+        
+        .link-item.drag-over {
+            border-top: 2px solid var(--primary);
+        }
+        
+        .drag-handle {
+            color: var(--gray);
+            margin-right: 12px;
+            font-size: 18px;
+            cursor: grab;
+        }
+        
+        .link-item-info {
+            flex: 1;
+        }
+        
+        .link-item-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .link-item-url {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        .link-item-stats {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .link-item-clicks {
+            font-size: 14px;
+            color: var(--success);
+            font-weight: 500;
+        }
+        
+        .link-toggle {
+            width: 44px;
+            height: 24px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .link-toggle.active {
+            background: var(--success);
+        }
+        
+        .link-toggle::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s;
+        }
+        
+        .link-toggle.active::after {
+            transform: translateX(20px);
+        }
+        
+        .inactive-link {
+            opacity: 0.5;
+        }
+        
+        .inactive-link .link-toggle {
+            background: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">LinkBio.ke</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/testimonials">Testimonials</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/dashboard/profile">Edit Profile</a>
+            <a href="/dashboard/links">Manage Links</a>
+            <a href="/dashboard/themes">Themes</a>
+            <a href="/" class="btn btn-secondary btn-sm">View My Page</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="links-management">
+            <h1>Manage Your Links</h1>
+            
+            {{if .error}}
+            <div class="alert alert-error">{{.error}}</div>
+            {{end}}
+
+            {{if .success}}
+            <div class="alert alert-success">{{.success}}</div>
+            {{end}}
+
+            <!-- Add New Link Form -->
+            <div class="add-link-form">
+                <h3>➕ Add New Link</h3>
+                <form method="POST" action="/dashboard/links">
+                    <div class="link-form-row">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" name="title" placeholder="e.g., My Website" required>
+                        </div>
+                        <div class="form-group">
+                            <label>URL</label>
+                            <input type="url" name="url" placeholder="https://example.com" required>
+                        </div>
+                    </div>
+                    <div class="link-form-row">
+                        <div class="form-group">
+                            <label>Icon (optional)</label>
+                            <input type="text" name="icon" placeholder="e.g., 🔗">
+                        </div>
+                        <div class="form-group">
+                            <label>Style</label>
+                            <select name="style">
+                                <option value="rounded">Rounded</option>
+                                <option value="square">Square</option>
+                                <option value="outline">Outline</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="link-form-actions">
+                        <button type="submit" class="btn btn-primary">Add Link</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Existing Links -->
+            <div class="dashboard-card">
+                <h3>📋 Your Links (Drag to Reorder)</h3>
+                
+                {{if .links}}
+                <div class="links-list" id="linksList">
+                    {{range .links}}
+                    <div class="link-item {{if not .IsActive}}inactive-link{{end}}" data-id="{{.ID}}" draggable="true">
+                        <span class="drag-handle">☰</span>
+                        <div class="link-item-info">
+                            <div class="link-item-title">
+                                {{if .Icon}}{{.Icon}} {{end}}{{.Title}}
+                                {{if not .IsActive}}<span style="font-size: 11px; color: var(--gray);">(Disabled)</span>{{end}}
+                            </div>
+                            <div class="link-item-url">{{.URL}}</div>
+                        </div>
+                        <div class="link-item-stats">
+                            <span class="link-item-clicks">👆 {{.Clicks}}</span>
+                            <div class="link-toggle {{if .IsActive}}active{{end}}" onclick="toggleLink({{.ID}})" title="Toggle visibility"></div>
+                            <form method="POST" action="/dashboard/links/{{.ID}}/delete" style="display: inline;">
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this link?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                    {{end}}
+                </div>
+                {{else}}
+                <div class="text-center" style="padding: 40px; color: var(--gray);">
+                    <p>No links yet. Add your first link above! 🚀</p>
+                </div>
+                {{end}}
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 LinkBio.ke — Made with ❤️ in Kenya</p>
+    </footer>
+
+    <script>
+        // Drag and drop functionality
+        const linksList = document.getElementById('linksList');
+        let draggedItem = null;
+
+        if (linksList) {
+            linksList.addEventListener('dragstart', function(e) {
+                draggedItem = e.target.closest('.link-item');
+                draggedItem.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+            });
+
+            linksList.addEventListener('dragend', function(e) {
+                if (draggedItem) {
+                    draggedItem.classList.remove('dragging');
+                    
+                    // Save new order
+                    saveOrder();
+                }
+            });
+
+            linksList.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                const target = e.target.closest('.link-item');
+                if (target && target !== draggedItem) {
+                    linksList.classList.add('drag-over');
+                }
+            });
+
+            linksList.addEventListener('dragleave', function(e) {
+                linksList.classList.remove('drag-over');
+            });
+
+            linksList.addEventListener('drop', function(e) {
+                e.preventDefault();
+                const target = e.target.closest('.link-item');
+                if (target && target !== draggedItem) {
+                    // Swap elements
+                    const allItems = [...linksList.querySelectorAll('.link-item')];
+                    const draggedIndex = allItems.indexOf(draggedItem);
+                    const targetIndex = allItems.indexOf(target);
+                    
+                    if (draggedIndex < targetIndex) {
+                        target.parentNode.insertBefore(draggedItem, target.nextSibling);
+                    } else {
+                        target.parentNode.insertBefore(draggedItem, target);
+                    }
+                }
+                linksList.classList.remove('drag-over');
+            });
+        }
+
+        function saveOrder() {
+            const links = [];
+            document.querySelectorAll('.link-item').forEach((item, index) => {
+                links.push({
+                    id: parseInt(item.dataset.id),
+                    order: index
+                });
+            });
+
+            fetch('/dashboard/links/order', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({links: links})
+            })
+            .then(r => r.json())
+            .then(data => {
+                console.log('Order saved:', data);
+            })
+            .catch(err => {
+                console.error('Failed to save order:', err);
+            });
+        }
+
+        function toggleLink(linkId) {
+            fetch('/dashboard/links/' + linkId + '/toggle', {
+                method: 'POST'
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    location.reload();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Testimonial - LinkBio.ke</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .testimonial-form {
+            max-width: 600px;
+            margin: 40px auto;
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .rating-star {
+            font-size: 32px;
+            cursor: pointer;
+            color: #374151;
+            transition: color 0.2s;
+        }
+        
+        .rating-star:hover,
+        .rating-star.active {
+            color: #fbbf24;
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">LinkBio.ke</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/testimonials">Testimonials</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/" class="btn btn-secondary btn-sm">View My Page</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="testimonial-form">
+            <h1>Share Your Experience 💬</h1>
+            <p style="color: var(--gray); margin-bottom: 32px;">
+                Your feedback helps other creators discover LinkBio.ke. Thank you for your support!
+            </p>
+            
+            <div id="successMessage" style="display: none;">
+                <div class="success-message">
+                    <div class="success-icon">✅</div>
+                    <h2>Thank You!</h2>
+                    <p style="color: var(--gray); margin-top: 12px;">
+                        Your testimonial has been submitted successfully. It will be reviewed and published soon.
+                    </p>
+                    <a href="/dashboard" class="btn btn-primary" style="margin-top: 24px;">Back to Dashboard</a>
+                </div>
+            </div>
+
+            <div id="testimonialFormContainer">
+                <form id="testimonialForm">
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Role (optional)</label>
+                        <input type="text" name="role" placeholder="Content Creator, Business Owner, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Location (optional)</label>
+                        <input type="text" name="location" placeholder="Nairobi, Kenya">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Testimonial *</label>
+                        <textarea name="content" rows="5" placeholder="Tell us about your experience with LinkBio.ke..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="rating-stars" id="ratingStars">
+                            <span class="rating-star active" data-rating="5">⭐</span>
+                            <span class="rating-star active" data-rating="4">⭐</span>
+                            <span class="rating-star active" data-rating="3">⭐</span>
+                            <span class="rating-star active" data-rating="2">⭐</span>
+                            <span class="rating-star active" data-rating="1">⭐</span>
+                        </div>
+                        <input type="hidden" name="rating" id="ratingInput" value="5">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Testimonial</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 LinkBio.ke — Made with ❤️ in Kenya</p>
+    </footer>
+
+    <script>
+        // Rating stars interaction
+        const stars = document.querySelectorAll('.rating-star');
+        const ratingInput = document.getElementById('ratingInput');
+        
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.dataset.rating);
+                ratingInput.value = rating;
+                updateStars(rating);
+            });
+            
+            star.addEventListener('mouseenter', function() {
+                const rating = parseInt(this.dataset.rating);
+                updateStars(rating);
+            });
+        });
+        
+        document.getElementById('ratingStars').addEventListener('mouseleave', function() {
+            updateStars(parseInt(ratingInput.value));
+        });
+        
+        function updateStars(rating) {
+            stars.forEach(star => {
+                const starRating = parseInt(star.dataset.rating);
+                if (starRating <= rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+        
+        // Form submission
+        document.getElementById('testimonialForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            try {
+                const response = await fetch('/dashboard/testimonials/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('testimonialFormContainer').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                } else {
+                    alert(data.error || 'Failed to submit testimonial');
+                }
+            } catch (err) {
+                alert('Error submitting testimonial');
+            }
+        });
+    </script>
+</body>
+</html>

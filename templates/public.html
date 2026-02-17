@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.user.DisplayName}} - LinkBio.ke</title>
+    <meta name="description" content="{{.user.Bio}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        .profile-container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .display-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            color: var(--white);
+        }
+
+        .username {
+            font-size: 16px;
+            color: var(--gray-light);
+            margin: 0 0 16px 0;
+        }
+
+        .bio {
+            font-size: 16px;
+            color: var(--gray-light);
+            margin: 0 0 32px 0;
+            line-height: 1.6;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 24px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .link-icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .link-style-rounded {
+            border-radius: 50px;
+        }
+
+        .link-style-square {
+            border-radius: 12px;
+        }
+
+        .link-style-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .no-links {
+            padding: 40px;
+            color: var(--gray);
+        }
+
+        .branding {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .branding a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .branding a:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ LinkBio.ke</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/testimonials">Testimonials</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/login">Login</a>
+            <a href="/register" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="profile-container">
+            <!-- Avatar -->
+            <div class="avatar">
+                {{if .user.AvatarURL}}
+                <img src="{{.user.AvatarURL}}" alt="{{.user.DisplayName}}">
+                {{else if .user.DisplayName}}
+                {{slice .user.DisplayName 0 1}}
+                {{else}}
+                ?
+                {{end}}
+            </div>
+
+            <!-- Name -->
+            <h1 class="display-name">
+                {{if .user.DisplayName}}{{.user.DisplayName}}{{else}}@{{.user.Username}}{{end}}
+            </h1>
+
+            <!-- Username -->
+            <p class="username">@{{.user.Username}}</p>
+
+            <!-- Bio -->
+            {{if .user.Bio}}
+            <p class="bio">{{.user.Bio}}</p>
+            {{end}}
+
+            <!-- Links -->
+            <div class="links">
+                {{range .links}}
+                <a href="/track/{{.ID}}" class="link link-style-{{.Style}}" target="_blank" rel="noopener">
+                    {{if .Icon}}<span class="link-icon">{{.Icon}}</span>{{end}}
+                    {{.Title}}
+                </a>
+                {{else}}
+                <div class="no-links">
+                    <p>No links yet</p>
+                </div>
+                {{end}}
+            </div>
+
+            <!-- Branding -->
+            <div class="branding">
+                <a href="/">Create your own link page →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 LinkBio.ke — Made with ❤️ in Kenya</p>
+    </footer>
+</body>
+</html>
